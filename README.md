@@ -2,7 +2,7 @@
 
 An RFQ-to-quote workflow for an equipment supplier, built as one shared core with two front ends: a web demo and an MCP server for Claude.
 
-Live demo: https://quote-desk.vercel.app
+Live demo: https://rfq-quote-desk.vercel.app
 
 ## The idea
 Customers send messy enquiry emails ("350 cfm at 110 psi, one compressor plus a dryer, ASAP"). Someone has to read them, convert units, find the right product, price it, spot what is missing and write back.
