@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#E8ECEF;--panel:#fff;--ink:#0B1B2B;--muted:#53626F;--line:#CBD3DA;--blue:#0A7EA4;--blue-bg:#D8EDF5;--amber:#7C5500;--amber-bg:#FCEBBE;--ok:#16704A;--ok-bg:#D8F0E3;--bad:#B3261E;--bad-bg:#FADCD9;
+--display:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Libre Franklin",system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--steel);color:var(--ink);font-family:var(--body);line-height:1.5;font-size:16px}
+.wrap{max-width:1320px;margin:0 auto;padding:30px 20px 70px}
+h1{font-family:var(--display);font-weight:900;font-stretch:118%;font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px;max-width:24ch}
+.lede{color:var(--muted);max-width:74ch;margin:0 0 22px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+.panel.wide{grid-column:1/-1}
+h2{font-family:var(--display);font-weight:800;font-stretch:108%;font-size:1.1rem;margin:0 0 10px}
+h3{font-family:var(--display);font-weight:700;font-size:.95rem;margin:16px 0 6px}
+textarea{width:100%;min-height:170px;border:2px solid var(--ink);border-radius:4px;padding:10px 12px;font:inherit;font-size:.95rem;resize:vertical}
+input[type=number]{width:100%;border:2px solid var(--ink);border-radius:4px;padding:7px 9px;font:inherit}
+textarea:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.85rem}.chip:hover,.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;font-size:.9rem}.btn:hover{background:#000}
+.email{white-space:pre-wrap;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#FAFBFC;font-size:.92rem;margin-top:8px}
+mark{background:var(--blue-bg);border-bottom:2px solid var(--blue);padding:0 2px;border-radius:2px}
+.badge{display:inline-block;font-weight:600;font-size:.82rem;border-radius:4px;padding:2px 9px;margin:0 6px 6px 0}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--amber-bg);color:var(--amber)}.badge.bad{background:var(--bad-bg);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#EEF2F5;font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.item{border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin:8px 0;font-size:.92rem}
+.item b{font-family:var(--display)}.item .sp{color:var(--muted);font-size:.85rem}
+.flag{background:var(--amber-bg);color:var(--amber);border-radius:4px;padding:6px 10px;margin:6px 0;font-size:.9rem}
+ul.q{margin:6px 0;padding-left:20px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--ink);color:#E4EDF4;border-radius:6px;padding:12px;font-size:.82rem;max-height:260px;overflow:auto;margin:6px 0}
+.trail{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.step{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:.85rem}.step b{display:block;font-family:var(--display)}
+.stat{font-family:var(--display);font-size:2rem;font-weight:800;line-height:1.1}
+.help{color:var(--muted);font-size:.88rem;margin:4px 0}
+details summary{cursor:pointer;font-weight:600}
+.note{margin-top:26px;color:var(--muted);font-size:.9rem;max-width:90ch;border-top:1px solid var(--line);padding-top:14px}.note a{color:var(--blue)}
+code{background:#EEF2F5;padding:1px 5px;border-radius:3px;font-size:.88em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Turn a messy RFQ email into a checked quote.</h1>
+<p class="lede">The AI reads the customer's email. Plain tools do the unit conversions, product matching, prices and totals, so a quote can never contain a number the model made up. Anything unclear becomes a question for the customer, not a guess. Pick an example email below.</p>
+
+<div class="grid">
+<section class="panel" aria-label="RFQ email">
+  <h2>RFQ email</h2>
+  <div class="row" id="samples" role="group" aria-label="Example emails"></div>
+  <textarea id="src" aria-label="RFQ email text"></textarea>
+  <div class="row"><button class="btn" id="run">Read this email</button></div>
+  <h3>What was picked out</h3>
+  <div class="email" id="hl"></div>
+  <p class="help">Blue marks are specs the reader found. Units are converted to m3/min, bar and kW before anything is matched.</p>
+</section>
+
+<section class="panel" aria-label="What was understood" aria-live="polite">
+  <h2>What the agent understood</h2>
+  <div id="status"></div>
+  <div id="items"></div>
+  <h3>Questions for the customer</h3>
+  <ul class="q" id="questions"></ul>
+  <h3>Assumptions made</h3>
+  <ul class="q" id="assumptions"></ul>
+</section>
+
+<section class="panel" aria-label="Draft quote" aria-live="polite">
+  <h2>Draft quote</h2>
+  <div id="quote"></div>
+  <h3>Reply to the customer</h3>
+  <pre id="reply"></pre>
+  <div class="row"><button class="btn" id="copy">Copy reply</button></div>
+  <details><summary>CRM record (built, not sent)</summary><pre id="payload"></pre></details>
+</section>
+
+<section class="panel wide" aria-label="How it works">
+  <h2>How the agent got there</h2>
+  <div class="trail" id="trail"></div>
+</section>
+
+<section class="panel" aria-label="Time saved">
+  <h2>Time saved</h2>
+  <p class="help">These are your numbers to set, not measurements. Replace them with how long quotes really take.</p>
+  <label for="m1" class="help">Minutes to quote by hand</label><input type="number" id="m1" value="45" min="1">
+  <label for="m2" class="help" style="display:block;margin-top:8px">Minutes to review a draft</label><input type="number" id="m2" value="8" min="0">
+  <label for="m3" class="help" style="display:block;margin-top:8px">RFQs per week</label><input type="number" id="m3" value="10" min="1">
+  <div class="stat" id="saved" style="margin-top:12px"></div><div class="help" id="saved2"></div>
+</section>
+
+<section class="panel" style="grid-column:span 2" aria-label="Use with Claude">
+  <h2>Use it from Claude</h2>
+  <p class="help" style="margin-top:0">The same tools run as an MCP server. Claude reads the email, calls the tools, and drafts the reply with exact numbers. Add this to Claude Desktop's config, or run <code>claude mcp add quote-desk -- node mcp/server.mjs</code> in Claude Code.</p>
+<pre>{
+  "mcpServers": {
+    "quote-desk": { "command": "node", "args": ["/path/to/quote-desk/mcp/server.mjs"] }
+  }
+}</pre>
+  <p class="help">Tools: <code>convert_units</code>, <code>find_products</code>, <code>build_quote</code>, <code>rfq_gaps</code>, <code>zoho_payload</code>, <code>parse_rfq</code>, <code>list_catalog</code>. Swap the sample catalog in <code>core.js</code> for your price list, and send <code>zoho_payload</code> through your CRM's API or an n8n webhook.</p>
+</section>
+</div>
+
+<p class="note">Built by <a href="https://sanidhyaio.xyz">Sanidhya Shishodia</a>. The catalog, prices, discounts and terms are made-up sample data. On this page a simple rule-based reader stands in for the language model so it runs without a key. With Claude connected over MCP, the model does the reading and the tools do the exact parts. Nothing you type leaves your browser. Code, tests and the MCP server: <a href="https://github.com/dev-sanidhya/quote-desk">github.com/dev-sanidhya/quote-desk</a>.</p>
+</div>
+<script type="module">
+import { runWorkflow, replyDraft, hoursSaved } from "./core.js";
+const SAMPLES = [
+ ["Clean request", "Hi team,\nWe need 2 x 55 kW screw compressors for our plant in Sharjah. Working pressure 8 bar. Delivery within 6 weeks.\nRegards,\nOmar Khalid, Gulf Packaging LLC\nomar@gulfpack-example.com"],
+ ["Imperial units", "Need compressed air for our packing line: 350 cfm at 110 psi, one compressor plus a dryer. Delivery to Dubai by 20 Dec, ASAP please.\n- Ravi, Delta Foods"],
+ ["Conflicting specs", "Please quote 1 compressor, 37 kW delivering 12 m3/min at 7 bar for Abu Dhabi. Also 120 m of DN80 pipe.\nThanks,\nLayla Hassan\nDesert Cooling Co"],
+ ["Too vague", "Hello, please send price for an air compressor.\nThanks,\nSam"]
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = n => Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+const SPEC = [/(\d+(?:[.,]\d+)?)\s*(?:cfm|m3\/min|m³\/min|m3\/h|m³\/h|nm3\/h|l\/s|l\/min)\b/gi, /(\d+(?:\.\d+)?)\s*(?:bar[g]?|psi[g]?|kpa|mpa)\b/gi, /(\d+(?:\.\d+)?)\s*(?:kw|hp|bhp|tr|kwr)\b/gi, /\bDN\s?\d+/gi, /\d+(?:\.\d+)?\s*(?:m|metres|meters)\s+of\b/gi, /within\s+\d+\s*(?:weeks?|days?|months?)/gi, /\b(?:by|before)\s+\d{1,2}\s+[A-Za-z]{3,9}/gi, /\b(?:Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Fujairah|Al Ain|Riyadh|Jeddah|Dammam|Muscat|Doha|Kuwait|Manama|Pune|Mumbai|Chennai|Delhi)\b/g, /\b(?:compressors?|dryers?|chillers?|pipes?|piping)\b/gi];
+function highlight(t) {
+  const marks = [];
+  SPEC.forEach(re => { re.lastIndex = 0; let m; while ((m = re.exec(t))) marks.push([m.index, m.index + m[0].length]); });
+  marks.sort((a, b) => a[0] - b[0]);
+  const merged = []; marks.forEach(m => { const l = merged[merged.length - 1]; if (l && m[0] <= l[1]) l[1] = Math.max(l[1], m[1]); else merged.push(m.slice()); });
+  let out = "", i = 0; merged.forEach(([s, e]) => { out += esc(t.slice(i, s)) + "<mark>" + esc(t.slice(s, e)) + "</mark>"; i = e; });
+  return out + esc(t.slice(i));
+}
+let current = 0;
+function render() {
+  const text = $("src").value, w = runWorkflow(text), p = w.parsed;
+  $("hl").innerHTML = highlight(text) || '<span class="help">Paste an email above.</span>';
+  const human = w.gaps.needsHuman;
+  $("status").innerHTML = `<span class="badge ${human ? "warn" : "ok"}">${human ? "Hold for a person to review" : "Ready to send after a quick check"}</span>` +
+    (p.delivery.urgent ? '<span class="badge warn">Marked urgent</span>' : "") + (p.location ? `<span class="badge ok">Deliver to ${esc(p.location)}</span>` : "") +
+    (p.customer.name ? `<span class="badge ok">${esc(p.customer.name)}${p.customer.company ? ", " + esc(p.customer.company) : ""}</span>` : "");
+  $("items").innerHTML = p.items.length ? p.items.map((it, i) => {
+    const specs = [it.flow && `flow ${it.flow.from} = ${it.flow.value} m3/min`, it.pressure && `pressure ${it.pressure.from} = ${it.pressure.value} bar`, it.power && `power ${it.power.from} = ${it.power.value} kW`, it.cooling && `cooling ${it.cooling.from} = ${it.cooling.value} kW`, it.dn && `DN${it.dn}`, it.length_m && `${it.length_m} m`].filter(Boolean).join("; ") || "no specs stated";
+    const m = it.match && it.match.matches[0];
+    return `<div class="item"><b>${it.qty} x ${esc(it.type)}</b>${it.qtyAssumed && it.type !== "pipe" ? ' <span class="badge warn">qty assumed</span>' : ""}<div class="sp">${esc(specs)}</div>${m ? `<div>Matched <b>${esc(m.sku)}</b>: ${esc(m.fit)}</div>` : '<div class="sp">No product matched yet.</div>'}${m ? m.notes.map(n => `<div class="flag">${esc(n.replace(/^ASK: /, ""))}</div>`).join("") : ""}</div>`;
+  }).join("") : '<p class="help">No equipment found in this email.</p>';
+  $("questions").innerHTML = w.gaps.questions.length ? w.gaps.questions.map(q => `<li>${esc(q)}</li>`).join("") : "<li>None. Everything needed was in the email.</li>";
+  $("assumptions").innerHTML = (w.gaps.assumptions.concat(p.inherited)).length ? w.gaps.assumptions.concat(p.inherited).map(q => `<li>${esc(q)}</li>`).join("") : "<li>None.</li>";
+  const q = w.quote;
+  $("quote").innerHTML = q ? `<table><tr><th>Item</th><th class="n">Qty</th><th class="n">Unit</th><th class="n">Total</th></tr>${q.items.map(i => `<tr><td>${esc(i.name)}<br><span class="help">${esc(i.sku)}, ${i.lead_weeks} weeks</span></td><td class="n">${i.qty}</td><td class="n">${money(i.unit_price)}</td><td class="n">${money(i.line_total)}</td></tr>`).join("")}
+    <tr><td colspan="3" class="n">Subtotal</td><td class="n">${money(q.subtotal)}</td></tr>${q.discount ? `<tr><td colspan="3" class="n">Discount ${q.discount_pct}%</td><td class="n">-${money(q.discount)}</td></tr>` : ""}<tr><td colspan="3" class="n">VAT ${q.vat_pct}%</td><td class="n">${money(q.vat)}</td></tr><tr><th colspan="3" class="n">Total ${q.currency}</th><th class="n">${money(q.total)}</th></tr></table>
+    <p class="help">Estimated delivery ${q.lead_weeks} weeks. Valid ${q.validity_days} days. ${esc(q.terms)}</p>${q.flags.map(f => `<div class="flag">${esc(f)}</div>`).join("")}` : '<p class="help">No quote yet. The agent needs the answers on the left first.</p>';
+  $("reply").textContent = replyDraft(w);
+  $("payload").textContent = JSON.stringify(w.payload, null, 2);
+  $("trail").innerHTML = w.trail.map((s, i) => `<div class="step"><b>${i + 1}. ${esc(s.step)}</b>${esc(s.detail)}</div>`).join("");
+  savedCalc();
+}
+function savedCalc() {
+  const h = hoursSaved({ manualMinutes: +$("m1").value || 0, reviewMinutes: +$("m2").value || 0, rfqsPerWeek: +$("m3").value || 0 });
+  $("saved").textContent = h.hours_per_week + " hours a week";
+  $("saved2").textContent = h.minutes_per_rfq + " minutes saved on each RFQ, with your assumptions.";
+}
+$("samples").innerHTML = SAMPLES.map((s, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${esc(s[0])}</button>`).join("");
+$("samples").onclick = e => { const i = e.target.dataset && e.target.dataset.i; if (i === undefined) return; current = +i; $("src").value = SAMPLES[i][1]; [...$("samples").children].forEach((b, k) => b.setAttribute("aria-pressed", k === current)); render(); };
+$("run").onclick = render; $("src").addEventListener("input", render);
+["m1", "m2", "m3"].forEach(id => $(id).addEventListener("input", savedCalc));
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("reply").textContent); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Copy blocked"; } setTimeout(() => $("copy").textContent = "Copy reply", 1600); };
+$("src").value = SAMPLES[2][1]; current = 2; [...$("samples").children].forEach((b, k) => b.setAttribute("aria-pressed", k === 2));
+render();
+</script>
+</body>
+</html>
